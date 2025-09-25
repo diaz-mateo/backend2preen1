@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>⚡ Productos en tiempo real</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #ffffff;
+      border-bottom: 1px solid #ccc;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    img {
+      max-width: 200px;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      color: #333;
+    }
+
+    .actions {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    form {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 400px;
+    }
+
+    form input {
+      padding: 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      padding: 0.5rem;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      background-color: #f2f2f2;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ Productos en tiempo real</h1>
+    <nav>
+      <a href="/products">📦 Volver a productos</a>
+    </nav>
+  </header>
+
+  <main>
+    <ul id="productList">
+      {{#each products}}
+        <li data-id="{{_id}}">
+          <h2>{{this.title}}</h2>
+
+          <p><strong>Precio:</strong> ${{this.price}}</p>
+          <p><strong>Descripción:</strong> {{this.description}}</p>
+          <p><strong>Stock:</strong> {{this.stock}}</p>
+          <p><strong>Categoría:</strong> {{this.category}}</p>
+          <p><strong>Código:</strong> {{this.code}}</p>
+          <p><strong>ID:</strong> <code>{{this._id}}</code></p>
+
+          <div class="actions">
+            <button class="delete-btn" data-id="{{this._id}}">❌ Eliminar</button>
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+
+    <h2>➕ Agregar nuevo producto</h2>
+    <form id="addForm">
+      <input name="title" type="text" placeholder="Título" required />
+      <input name="price" type="number" min="0" step="0.01" placeholder="Precio" required />
+      <input name="description" type="text" placeholder="Descripción" required />
+      <input name="code" type="text" placeholder="Código" required />
+      <input name="stock" type="number" min="0" placeholder="Stock" required />
+      <input name="category" type="text" placeholder="Categoría" required />
+      <button type="submit">Agregar producto</button>
+    </form>
+
+    <h2>🧹 Eliminar producto por ID</h2>
+    <form id="deleteForm">
+      <input name="id" type="text" placeholder="ID del producto" required />
+      <button type="submit" style="background-color:#dc3545;">Eliminar producto</button>
+    </form>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/realtime.js"></script>
+</body>
+</html>
